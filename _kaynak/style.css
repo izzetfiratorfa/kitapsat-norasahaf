@@ -251,3 +251,16 @@ figure.one{max-width:440px;margin:1.6rem 0}
 .defter li{padding:1rem 0;border-bottom:1px solid var(--line);font-size:1.15rem}
 .defter li span{display:block;font-style:italic;margin-top:.3rem;color:#444}
 .defter li small{display:block;color:#7d776b;margin-top:.3rem}
+
+.fs{margin-left:auto;background:none;border:1px solid #555;color:#fff;border-radius:6px;padding:.45rem .7rem;font:700 1rem/1 var(--sans);cursor:pointer;white-space:nowrap}
+.fs sup{font-size:.7em}.fs span{font:600 .8rem var(--sans);margin-left:4px}
+.fs[aria-pressed=true]{background:#fff;color:#000}
+@media(max-width:560px){.fs span{display:none}}
+html.big{font-size:20px}
+html.big body{font-size:23px}
+html.big .nav a{font-size:1rem}
+.next{margin-top:1.6rem;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:1.2rem 1.4rem}
+.next h3{margin:0 0 .6rem}
+.next ol{margin:0 0 .8rem;padding-left:1.3em}
+.next li{margin:.45rem 0}
+.next p{margin:0;font-size:1rem;color:#38332b}

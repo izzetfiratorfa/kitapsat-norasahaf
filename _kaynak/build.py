@@ -35,6 +35,7 @@ SURE = 'Başvuruları genellikle 3 iş günü içinde yanıtlıyoruz. Yoğun dö
 FREE = 'Teklif almak ücretsizdir. Kabul etmek zorunda değilsiniz.'
 
 SERVICES = [
+    ('kitap-bagisi-istanbul.html', 'İstanbul’da kitap bağışı', 'Kitaplarınızı nereye, nasıl bağışlayabilirsiniz?'),
     ('kutuphane-alimi.html', 'Kütüphane ve toplu kitap', 'Çok sayıda kitabı nasıl değerlendiriyoruz? Kurumlar için de.'),
     ('tasinma-kentsel-donusum.html', 'Taşınma ve kentsel dönüşüm', 'Süre daralırken yapılacaklar ve teslim.'),
     ('vefat-sonrasi-kutuphane.html', 'Vefat sonrası kütüphane', 'Bir yakınımızın kütüphanesini nasıl devredeceğiz?'),
@@ -80,6 +81,7 @@ def header():
     subs = ''.join(f'<a href="{u}">{t}</a>' for u, t, _ in SERVICES)
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Nora Kitap Evi ana sayfa"><img src="img/logo-beyaz.png" width="58" height="58" alt="Nora"><small>kitap evi</small></a>
+<button class="fs" type="button" aria-pressed="false" aria-label="Yazıyı büyüt">A<sup>+</sup> <span>Yazıyı büyüt</span></button>
 <button class="burger" aria-label="Menü" aria-expanded="false">Menü</button>
 <nav class="nav" aria-label="Ana menü">
 <a href="index.html">Ana sayfa</a>
@@ -349,7 +351,14 @@ form_page += f'''<main>
 <li id="doneFoto">Kitap fotoğraflarını aynı sohbete ekleyin.</li>
 <li id="doneYerinde" class="hidden">Fotoğraf göndermenize gerek yok. Size yazıp ya da arayıp evde bakmak için uygun günü belirleriz.</li>
 </ol>
-<p class="hint" style="margin-top:1.4rem"><b>Bundan sonra:</b> 1. Başvurunuz oluşturuldu · 2. Fotoğraflar incelenir (ya da yerinde bakış planlanır) · 3. Teklif iletilir · 4. Kitaplar teslim alınır. {SURE}</p>
+<div class="next"><h3>Bundan sonra ne olacak?</h3>
+<ol>
+<li><b>Şimdi:</b> WhatsApp’ta mesajı gönderdiniz ve fotoğrafları eklediniz. Başvurunuz bizde.</li>
+<li><b>Birkaç gün içinde:</b> Fotoğraflara bakarız (ya da evde bakış için sizi arayıp gün belirleriz).</li>
+<li><b>Sonra:</b> Teklifimizi ya da Hafıza kaydı bilgisini aynı sohbetten yazarız. Kabul etmek zorunda değilsiniz.</li>
+<li><b>Son:</b> Uygun olunca kitapları teslim alırız. Hafıza bağışı ise kitapların içine adınızı yazar, kaydını size iletiriz.</li>
+</ol>
+<p>{SURE} Mesaj gitmediyse yeşil düğmeye basın ya da <a href="tel:{PHONE_TEL}">{PHONE_TXT}</a> numarasını arayın.</p></div>
 <div class="btns">
 <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener" style="background:#1c8c4e;border-color:#1c8c4e">WhatsApp’ı aç</a>
 <a class="btn dark hidden" id="mailBtn" href="#">E-posta ile gönder</a>
@@ -365,7 +374,7 @@ form_page += f'''<main>
 write('kitap-sat.html', form_page)
 
 # ================================================================ HİZMET SAYFALARI
-TUR = {'tasinma-kentsel-donusum.html':'hafiza','vefat-sonrasi-kutuphane.html':'hafiza'}
+TUR = {'kitap-bagisi-istanbul.html':'hafiza','tasinma-kentsel-donusum.html':'hafiza','vefat-sonrasi-kutuphane.html':'hafiza'}
 def service_page(slug, title, desc, h1, lead, body, faqs, hero_btns=None, hafiza_band=False):
     tur = TUR.get(slug,'sat')
     pg = head(title + ' · Nora Kitap Evi', desc)
@@ -393,6 +402,44 @@ def service_page(slug, title, desc, h1, lead, body, faqs, hero_btns=None, hafiza
 </main>
 ''' + footer()
     write(slug, pg)
+
+
+service_page('kitap-bagisi-istanbul.html', 'İstanbul’da kitap bağışı',
+    'İstanbul’da kitaplarınızı nereye bağışlayabilirsiniz? Bağış yapmadan önce sorulacaklar ve Nora Kitap Evi’nde (Fatih, Şehremini) kitap bağışının nasıl işlediği.',
+    'İstanbul’da kitaplarınızı nereye bağışlayabilirsiniz?',
+    'Kitaplarınızdan ayrılacaksınız ve çöpe gitmesini istemiyorsunuz. Bağış yapmadan önce sorulacakları, Nora’da bağışın nasıl işlediğini anlattık.',
+    f'''<h2>Bağış yapmadan önce her yere sorun</h2>
+<p>Kitap kabul eden yerler genellikle her kitabı almaz: kimi belirli türlere bakar, kimi kapasitesi dolunca bağış almayı durdurur. Teslim etmeden önce şu soruların cevabını öğrenin:</p>
+<ul>
+<li><b>Kitaplar ne olacak?</b> Okurlarla buluşacak mı, satılacak mı, başka bir yere mi verilecek, hurdaya mı gidecek?</li>
+<li><b>Hepsini mi alıyorlar?</b> Almadıkları kitapları size mi geri veriyorlar, kendileri mi ayırıyorlar?</li>
+<li><b>Nasıl teslim edilecek?</b> Kendiniz mi getireceksiniz, adresinizden alım var mı, ücret var mı?</li>
+<li><b>Adınız kalacak mı?</b> Kitaplığın kimden geldiğini bilmek istiyorsanız bunu baştan söyleyin.</li>
+<li><b>Süre ne kadar?</b> Boşaltma tarihiniz yakınsa, teslim için ne kadar bekleyeceğinizi sorun.</li>
+</ul>
+
+<h2>Nora’da bağış nasıl işliyor?</h2>
+<p>Nora Kitap Evi, Fatih Şehremini’nde bir kitapçı-kafe. Bağışları iki biçimde kabul ediyoruz:</p>
+<ul>
+<li><b><a href="nora-hafiza.html">Nora Hafıza:</a></b> Kitapların içine adınızı (ve isterseniz notunuzu) yazarız. Bu kitaplar asla satılmaz, mekân dışına çıkarılmaz, ödünç verilmez; yerleşik kütüphanemizde kalır ve Nora’da okunur. Adresten alım ücretsizdir.</li>
+<li><b>Karşılıksız bağış:</b> Kitapları bedelsiz devralırız.</li>
+</ul>
+<p>Kitapları satmak isterseniz de başvurabilirsiniz; bu durumda teklif yaparız ve kabul etmek zorunda kalmazsınız.</p>
+
+<h2>Almadığımız kitaplar</h2>
+<p>Her kitabı alamıyoruz. Almadıklarımızı baştan, <a href="index.html#almiyoruz">listede</a> yazdık. Başvuruda fotoğraflara bakarız, almadığımız kitabı da teklifte açıkça yazarız.</p>
+
+<h2>Nasıl başvurulur?</h2>
+<ol class="ol-big">
+<li>Formu doldurun ya da kitaplığınızın fotoğraflarını WhatsApp’tan gönderin.</li>
+<li>Fotoğraflara bir insan bakar; genellikle 3 iş günü içinde yanıtlarız.</li>
+<li>Teslimi birlikte planlarız. Hafıza bağışında adresten alım ücretsizdir.</li>
+</ol>''',
+    [('Kitaplarımı bağışlamak için ücret ödemem gerekir mi?', 'Hayır. Nora Hafıza bağışlarında adresten alım ücretsizdir. Diğer bağışlarda yakın bölgelerde ücretsizdir; uzak adreslerde teslim şeklini konuşuruz.'),
+     ('Fatih dışından da bağış alıyor musunuz?', 'Evet. Her başvuru incelenir; İstanbul dışında kargo ve teslim şekli teklifte konuşulur.'),
+     ('Bağışladığım kitaplar satılır mı?', 'Nora Hafıza’da hayır, asla satılmaz. Karşılıksız bağış için kitapların nasıl değerlendirileceğini başvuruda sorabilirsiniz.'),
+     ('Dergi ve ansiklopedi alıyor musunuz?', 'Her zaman değil. Durumuna göre <a href="ansiklopedi-dergi.html">bu sayfada</a> anlattık.')],
+    hafiza_band=True)
 
 service_page('kutuphane-alimi.html', 'Kütüphane ve toplu kitap alımı',
     'Yüzlerce kitaplık kütüphaneleri raf raf fotoğraflayın, Nora teklif versin. Okul, dernek, vakıf, ofis ve kapanan işletmeler için ayrı başvuru. Fatih Şehremini, İstanbul.',
@@ -674,7 +721,7 @@ write('404.html', nf)
 for fn in ['style.css', 'main.js', 'form.js']:
     shutil.copy(os.path.join(SRC, fn), os.path.join(OUT, fn))
 write('google247842f674e2cddf.html', 'google-site-verification: google247842f674e2cddf.html')
-_pages = ['index','kitap-sat','kutuphane-alimi','tasinma-kentsel-donusum','vefat-sonrasi-kutuphane','eski-nadir-kitap','ansiklopedi-dergi','nora-hafiza','nora-hafiza-defteri','kvkk']
+_pages = ['index','kitap-sat','kitap-bagisi-istanbul','kutuphane-alimi','tasinma-kentsel-donusum','vefat-sonrasi-kutuphane','eski-nadir-kitap','ansiklopedi-dergi','nora-hafiza','nora-hafiza-defteri','kvkk']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{"" if n=="index" else n+".html"}</loc></url>\n' for n in _pages) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
 import shutil

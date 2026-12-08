@@ -96,7 +96,10 @@
     if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'event/basvuru-whatsapp-acildi-'+mode()+(visit()?'-yerinde':''),title:'Başvuru WhatsApp açıldı',event:true})}
     var mail=$('#mailBtn');
     if(CFG.email){mail.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Kitap başvurusu '+c)+'&body='+encodeURIComponent(msg.replace(/\*/g,''));mail.classList.remove('hidden')}
-    $('#copyBtn').onclick=function(){
+    function ev(n){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'event/'+n,title:n,event:true})}}
+    $('#waBtn').onclick=function(){ev('basvuru-yesil-dugme')};
+    mail.onclick=function(){ev('basvuru-eposta')};
+    $('#copyBtn').onclick=function(){ev('basvuru-kopyala');
       var t=msg.replace(/\*/g,'');
       (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('#copyBtn').textContent='Kopyalandı ✓'}).catch(function(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('#copyBtn').textContent='Kopyalandı ✓'}catch(_){}document.body.removeChild(ta)});
     };
