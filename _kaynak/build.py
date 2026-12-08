@@ -17,6 +17,8 @@ EMAIL = 'norabirkitapevi@gmail.com'  # varsa buraya yaz: 'nora@ornek.com' -> for
 ADDR = 'Ahmet Vefikpaşa Cd. No: 26A, Şehremini, Fatih / İstanbul'
 WA = f'https://wa.me/{PHONE_RAW}'
 def wa(text): return WA + '?text=' + quote(text)
+SHARE_TXT = 'Taşınmak, evi boşaltmak ya da bir yakınını kaybetmek yüzünden kitaplarından ayrılmak zorunda kalan biri için: Nora Kitap Evi (Şehremini, Fatih) kitapları bağış olarak kabul ediyor ve her kitabın içine bağışçının adını yazıp kütüphanesinde saklıyor. Bu kitaplar satılmıyor, dükkândan çıkmıyor. Ayrıntı: '
+def share_link(): return 'https://wa.me/?text=' + quote(SHARE_TXT + SITE + 'nora-hafiza.html')
 WA_HI = wa('Merhaba, kitaplarım hakkında yazmak istiyorum.')
 WA_PHOTO = wa('Merhaba, kitaplığımın fotoğraflarını göndermek istiyorum. Yardımcı olur musunuz?')
 WA_KURUM = wa('Merhaba, kurum olarak toplu kitap devretmek istiyoruz.\n\nKurum adı:\nTahmini kitap sayısı:\nİstenen teslim tarihi:\nKitapların bulunduğu adres (ilçe):\nKat / asansör var mı:\nTaşıma koşulları (araç girişi, mesafe vb.):\n\nFotoğrafları bu sohbete ekliyorum.')
@@ -179,7 +181,15 @@ home += f'''<main>
 <h2>Kitaplar adınızla kalır.</h2>
 <p class="lead" style="color:#fff">Kentsel dönüşüm, taşınma ya da bir yakınınızın vefatı yüzünden kitaplarınızdan ayrılmak zorunda kalanlar için. Her kitabın içine sahibinin adını, isterseniz belirlediğiniz bir notu yazarız. Kitaplar, geçmişlerini kaybetmeden yoluna devam eder.</p>
 <p style="font-size:1.1rem"><b>Nora Hafıza’da bağışlanan kitaplar asla satılmaz ve mekân dışına çıkarılmaz; daima yerleşik kütüphanemizde kalır.</b></p>
-<div class="btns"><a class="btn" href="nora-hafiza.html">Nora Hafıza nedir?</a><a class="btn ghost" href="{CTA}?tur=hafiza">Hafıza bağışı yap</a></div>
+<div class="btns"><a class="btn" href="nora-hafiza.html">Nora Hafıza nedir?</a><a class="btn ghost" href="{CTA}?tur=hafiza">Hafıza bağışı yap</a><a class="btn ghost" href="{share_link()}" target="_blank" rel="noopener">Tanıdığınıza iletin</a></div>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+<span class="kicker">Biz kimiz</span>
+<h2>Fırat ve Nur, Şehremini’nde.</h2>
+<p class="lead">Nora Kitap Evi’ni Fatih, Şehremini’nde Fırat ve Nur olarak birlikte işletiyoruz. Başvurunuza bir insan bakar ve yanıtlar: Fırat ya da Nur.</p>
+<p>Kitaplarınızdan ayrılmak kolay değil. Acele etmenize gerek yok; soru sormaktan çekinmeyin, telefonla da arayabilirsiniz.</p>
+<div class="btns"><a class="btn" href="tel:{PHONE_TEL}">Ara: {PHONE_TXT}</a><a class="btn ghost" style="color:var(--ink)" href="{WA_HI}">WhatsApp’tan yazın</a></div>
 </div></section>
 
 <section><div class="wrap">
@@ -290,6 +300,7 @@ form_page += f'''<main>
 <select id="hafizaNeden"><option value="">Seçin</option><option value="tasinma">Taşınma</option><option value="kentsel">Kentsel dönüşüm</option><option value="vefat">Aileden birinin vefatı</option><option value="diger">Diğer</option></select></label>
 <label class="f">Eklenmesini istediğiniz not <small>(isteğe bağlı)</small>
 <textarea id="hafizaNot" maxlength="400" placeholder="Kitaba yazılmasını istediğiniz birkaç cümle"></textarea></label>
+<label class="chk" style="font-size:1.05rem"><input type="checkbox" id="hafizaDefter"><span>Adımın ve (varsa) notumun, web sitemizdeki <a href="nora-hafiza-defteri.html">Hafıza Defteri</a>’nde yayımlanmasını istiyorum. <small>(İsteğe bağlı. Dilediğiniz an geri çekebilirsiniz.)</small></span></label>
 </div>
 </div>
 
@@ -545,7 +556,9 @@ hf += f'''<main>
 
 <h2>Kitaba ne yazılıyor?</h2>
 <p>Her kitaba Hafıza damgası vurur, sahibinin adını elle yazarız; isterseniz belirlediğiniz bir notu da ekleriz. Kısa ve sade olur:</p>
-<div class="pull">“Ahmet Yılmaz’ın kitaplığından.”</div>
+<div class="plate" aria-label="Örnek görünüm: kitabın iç kapağında Hafıza damgası, elle yazılmış ad ve not"><span class="plate-lbl">Örnek görünüm</span>
+<svg class="stamp" viewBox="0 0 120 120" role="img" aria-label="Nora Hafıza damgası"><circle cx="60" cy="60" r="54" fill="none" stroke="#b3201f" stroke-width="3"/><circle cx="60" cy="60" r="46" fill="none" stroke="#b3201f" stroke-width="1.2"/><text x="60" y="52" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#b3201f" letter-spacing="2">NORA</text><text x="60" y="74" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#b3201f" letter-spacing="2">HAFIZA</text></svg>
+<div class="hand">Ahmet Yılmaz’ın kitaplığından.<br><span>“Bu kitabı 1987’de Kadıköy’de aldım. Yeni okuruna iyi okumalar.”</span></div></div>
 <p>Yanına birkaç cümle eklemek isterseniz ekleriz; örneğin kitabı kimin, hangi yıllarda okuduğu ya da yeni okura bir dilek. Not isteğe bağlıdır; yalnızca ad da yeterlidir.</p>
 
 <h2>Hafıza kaydı</h2>
@@ -558,6 +571,10 @@ hf += f'''<main>
 <li>Bir yakınının kütüphanesini sahipsiz bırakmak istemeyen aileler</li>
 <li>Kitaplarının iyi bir yere gitmesini isteyen herkes</li>
 </ul>
+
+<h2>Tanıdığınız biri mi var?</h2>
+<p>Kitaplarından ayrılmak zorunda kalan birini tanıyorsanız, ona bu sayfayı tek dokunuşla WhatsApp’tan iletebilirsiniz. Mesaj hazır gelir; kime göndereceğinizi siz seçersiniz.</p>
+<div class="btns"><a class="btn" href="{share_link()}" target="_blank" rel="noopener">WhatsApp’ta ilet</a><a class="btn ghost" style="color:var(--ink)" href="nora-hafiza-defteri.html">Hafıza Defteri</a></div>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -590,6 +607,23 @@ hf += f'''<main>
 ''' + footer()
 write('nora-hafiza.html', hf)
 
+DEFTER = []   # [('Ahmet Yılmaz’ın kitaplığından', 'not (boş olabilir)', '2026')]  — yalnızca yazılı izni olan bağışçılar
+dl = ''.join(f'<li><b>{html.escape(a)}</b>' + (f'<span>{html.escape(n)}</span>' if n else '') + f'<small>{html.escape(y)}</small></li>' for a,n,y in DEFTER)
+df = head('Hafıza Defteri · Nora Hafıza', 'Nora Hafıza’ya kitaplarını bağışlayanlardan, adının yazılmasını isteyenlerin defteri.')
+df += header()
+df += f'''<main>
+<section class="hero"><div class="wrap">
+<div class="crumb"><a href="index.html">Ana sayfa</a> / <a href="nora-hafiza.html">Nora Hafıza</a> / Hafıza Defteri</div>
+<h1>Hafıza <em>Defteri.</em></h1>
+<p class="lead">Kitaplarını Nora Hafıza’ya bağışlayan ve adının burada yazılmasını isteyenlerin defteri. Adlar yalnızca izinle yazılır; izin her an geri çekilebilir.</p>
+</div></section>
+<section><div class="wrap narrow">
+{('<ul class="defter">' + dl + '</ul>') if DEFTER else '<div class="callout">Defterimiz ilk bağışlarla açılacak. Hafıza’ya bağış yaparsanız, formdaki izin kutusunu işaretleyerek adınızı ve isterseniz notunuzu buraya yazdırabilirsiniz.</div>'}
+<div class="btns" style="margin-top:2rem"><a class="btn" href="{CTA}?tur=hafiza">Hafıza bağışı yap</a><a class="btn ghost" style="color:var(--ink)" href="nora-hafiza.html">Nora Hafıza nedir?</a></div>
+</div></section></main>'''
+df += footer()
+write('nora-hafiza-defteri.html', df)
+
 # ================================================================ KVKK
 kv = head('KVKK Aydınlatma Metni · Nora Kitap Evi', 'Nora Kitap Evi kitap alım ve bağış başvurularında kişisel verilerin nasıl işlendiğine dair aydınlatma metni.')
 kv += header()
@@ -610,6 +644,7 @@ kv += f'''<main>
 <li><b>İl ve ilçe:</b> Kitapların bulunduğu bölgeyi bilmek için. Açık adres, başvuruda istenmez; teklifi kabul ederseniz teslim almak için ayrıca sorulur.</li>
 <li><b>Kitap fotoğrafları ve notlar:</b> Teklifi hazırlamak için.</li>
 <li><b>Hafıza bilgileri (ad, neden, not):</b> Kitapların içine yazılacak bilgileri belirlemek için.</li>
+<li><b>Hafıza Defteri:</b> Adınız ve notunuz, web sitemizdeki Hafıza Defteri’nde yalnızca formda bu seçeneği işaretlediğinizde ya da yazılı olarak izin verdiğinizde yayımlanır. İzninizi dilediğiniz an WhatsApp’tan yazarak geri çekebilirsiniz; kaydı defterden kaldırırız.</li>
 </ul>
 
 {"<h2>Çerezsiz sayaç</h2><p>Bu sitede GoatCounter adlı, çerez kullanmayan, kişiyi tanımlamayan bir sayaç çalışır. Hangi sayfaların açıldığını anonim olarak sayar; ad, telefon gibi bilgileriniz buraya gönderilmez.</p>" if GOATCOUNTER else ""}
@@ -639,7 +674,7 @@ write('404.html', nf)
 for fn in ['style.css', 'main.js', 'form.js']:
     shutil.copy(os.path.join(SRC, fn), os.path.join(OUT, fn))
 write('google247842f674e2cddf.html', 'google-site-verification: google247842f674e2cddf.html')
-_pages = ['index','kitap-sat','kutuphane-alimi','tasinma-kentsel-donusum','vefat-sonrasi-kutuphane','eski-nadir-kitap','ansiklopedi-dergi','nora-hafiza','kvkk']
+_pages = ['index','kitap-sat','kutuphane-alimi','tasinma-kentsel-donusum','vefat-sonrasi-kutuphane','eski-nadir-kitap','ansiklopedi-dergi','nora-hafiza','nora-hafiza-defteri','kvkk']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{"" if n=="index" else n+".html"}</loc></url>\n' for n in _pages) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
 import shutil

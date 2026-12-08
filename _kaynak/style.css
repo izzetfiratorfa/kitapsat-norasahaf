@@ -161,13 +161,13 @@ textarea{min-height:100px;resize:vertical}
 .hidden{display:none!important}
 
 /* footer */
-.ftr{background:var(--black);color:#bdb6a8;padding:56px 0 90px;border-top:3px solid var(--red);font:.92rem/1.7 var(--sans)}
+.ftr{background:var(--black);color:#c9c2b4;padding:56px 0 90px;border-top:3px solid var(--red);font:1.02rem/1.7 var(--sans)}
 .ftr .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
 @media(max-width:760px){.ftr .cols{grid-template-columns:1fr}}
-.ftr h4{font:600 .72rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 .9rem}
+.ftr h4{font:600 .8rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 .9rem}
 .ftr a{color:#e9e3d6;display:block}
 .ftr p{margin:0 0 .6em}
-.ftr .fine{margin-top:34px;padding-top:18px;border-top:1px solid #2a2a2a;font-size:.8rem;color:#7d776b}
+.ftr .fine{margin-top:34px;padding-top:18px;border-top:1px solid #2a2a2a;font-size:.92rem;color:#9a9486}
 
 /* mobile whatsapp bar */
 .wa{display:none}
@@ -240,3 +240,14 @@ figure.one{max-width:440px;margin:1.6rem 0}
 
 .flogo{display:block;width:110px;height:110px;margin-bottom:14px}
 @media(max-width:640px){.logo img{width:50px;height:50px}}
+
+.plate{position:relative;background:#fbf6ea;border:1px solid #d9d0bd;padding:30px 26px 26px;margin:1.6rem 0;display:flex;gap:22px;align-items:center;box-shadow:0 1px 0 #e8dfcc}
+.plate-lbl{position:absolute;top:8px;right:12px;font:600 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a8372}
+.plate .stamp{width:96px;height:96px;flex:none;transform:rotate(-8deg);opacity:.9}
+.plate .hand{font:1.35rem/1.5 "Segoe Script","Bradley Hand","Comic Sans MS",cursive;color:#23324d}
+.plate .hand span{display:block;font-size:1.05rem;margin-top:.4rem;color:#34456a}
+@media(max-width:560px){.plate{flex-direction:column;align-items:flex-start}}
+.defter{list-style:none;padding:0;margin:0}
+.defter li{padding:1rem 0;border-bottom:1px solid var(--line);font-size:1.15rem}
+.defter li span{display:block;font-style:italic;margin-top:.3rem;color:#444}
+.defter li small{display:block;color:#7d776b;margin-top:.3rem}

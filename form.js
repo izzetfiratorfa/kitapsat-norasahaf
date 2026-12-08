@@ -73,6 +73,7 @@
       L.push('Kitapların içine yazılacak ad: '+val('hafizaAd'));
       var n=val('hafizaNeden');if(n)L.push('Neden: '+NEDEN[n]);
       if(val('hafizaNot'))L.push('Eklenecek not: '+val('hafizaNot'));
+      L.push('Hafıza Defteri’nde adımın yayımlanmasına izin: '+($('#hafizaDefter').checked?'Evet':'Hayır'));
     }
     L.push('');
     if(visit())L.push('Evde bakılmasını istiyorum (fotoğraf çekemiyorum ya da kitap sayım çok). Beni arayabilirsiniz.');
